@@ -4,7 +4,7 @@
 ### 安装
 `npm install vue-i18n --save-dev`
 ### 项目引用
-```
+```javascript
 import Vue from 'vue';
 import VueI18n from 'vue-i18n';
 import enLocale from 'iview/dist/locale/en-US';
@@ -36,7 +36,7 @@ new Vue({
 ```
 
 ### 全局使用
-```
+```javascript
 <div id="app">
   // 这里的hello对应字典中的key
   <p>{{ $t("hello") }}</p>
@@ -44,7 +44,7 @@ new Vue({
 ```
 
 ### 单个vue文件内部使用国际化
-```
+```javascript
 <i18n>
 {
   "en": {
@@ -80,7 +80,7 @@ export default {
 </script>
 ```
 或者
-```
+```javascript
 // locale.json 对应的是当前vue文件的国际化字典
 <i18n src="locale.json"></i18n>
 
@@ -110,7 +110,7 @@ export default {
 这里有个地方需要注意，如果要在单个文件中使用国际化标签`<i18n>`,vue-i18n的版本必须是6.X+才能支持，并且需要安装对应的loader进行解析，
 `npm i --save-dev @kazupon/vue-i18n-loader`
 另外，在webpack配置文件中增加如下配置：
-```
+```javascript
 module.exports = {
   // ...
   module: {
@@ -132,7 +132,7 @@ module.exports = {
 }
 ```
 或者在使用vue-cli生成vue项目的时候，webpack配置文件是这样的：
-```
+```javascript
 module.exports = {
   // ...
   module: {
@@ -149,6 +149,6 @@ module.exports = {
 }
 ```
 这个时候，我们只需要给vueLoaderConfig添加这样一个属性就可以了
-```
+```javascript
 vueLoaderConfig.loaders.i18n = '@kazupon/vue-i18n-loader';
 ```
